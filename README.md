@@ -33,21 +33,36 @@ Pengembangan saat ini difokuskan pada sisi frontend menggunakan React.js. Backen
 - [x] Galeri dokumentasi
 - [x] Bagian dokumen dan informasi pendukung
 - [x] Navigasi menuju halaman evaluasi
-- [x] Penyajian konten portal berdasarkan data yang dikelola melalui CMS
+- [x] Penyajian konten portal berdasarkan data CMS
 
 ### 2. Portal Evaluasi
 
 - [x] Halaman evaluasi Pemerintah Digital
-- [x] Penyajian indikator evaluasi
+- [x] Penyajian 20 indikator evaluasi
 - [x] Pengelompokan indikator berdasarkan kategori Internal dan External
 - [x] Informasi bobot dan tingkat kematangan indikator
 - [x] Penyajian substansi dan kebutuhan evidence
 - [x] Referensi modul dokumen untuk 20 indikator evaluasi
 - [x] Filter daftar indikator dan evidence
-- [x] Ringkasan pemenuhan evidence pada dashboard
+- [x] Perhitungan jumlah evidence berdasarkan indikator
+- [x] Ringkasan pemenuhan evidence
 
-### 3. Pengelolaan Evidence
+### 3. Dashboard Portal Evidence
 
+- [x] Dashboard khusus Portal Evidence
+- [x] Ringkasan jumlah evidence yang telah diunggah
+- [x] Ringkasan indikator yang telah memiliki evidence
+- [x] Persentase pemenuhan evidence
+- [x] Ringkasan jumlah aspek evaluasi
+- [x] Visualisasi progres pemenuhan evidence
+- [x] Navigasi terpisah menuju Data Evidence dan halaman Evaluasi
+- [x] Integrasi navigasi dengan Portal PEMDI dan CMS
+
+Dashboard Portal Evidence dirancang sebagai halaman awal setelah pengguna mengakses Portal Evidence. Dengan demikian, pengguna dapat melihat ringkasan progres terlebih dahulu sebelum masuk ke halaman pengelolaan dokumen atau evaluasi.
+
+### 4. Pengelolaan Evidence
+
+- [x] Halaman pengelolaan Data Evidence
 - [x] Upload dokumen evidence
 - [x] Preview dokumen PDF dan gambar
 - [x] Download dokumen evidence
@@ -55,12 +70,13 @@ Pengembangan saat ini difokuskan pada sisi frontend menggunakan React.js. Backen
 - [x] Validasi format dan ukuran file
 - [x] Dukungan PDF, JPG, PNG, dan WEBP
 - [x] Batas ukuran file maksimal 10 MB
+- [x] Pengelompokan evidence berdasarkan indikator
 - [x] Ringkasan jumlah evidence yang telah diunggah
-- [x] Sinkronisasi data evidence dengan ringkasan pada halaman utama selama sesi aplikasi berjalan
+- [x] Integrasi data evidence dengan ringkasan dashboard selama sesi aplikasi berjalan
 
 **Catatan:** Pengelolaan evidence masih berjalan di sisi frontend menggunakan penyimpanan sementara browser. Data file belum tersimpan secara permanen dan dapat hilang ketika halaman dimuat ulang. Penyimpanan permanen akan dikembangkan melalui backend dan database.
 
-### 4. Content Management System (CMS)
+### 5. Content Management System (CMS)
 
 - [x] Halaman dashboard CMS
 - [x] Pengelolaan regulasi
@@ -77,15 +93,16 @@ Pengembangan saat ini difokuskan pada sisi frontend menggunakan React.js. Backen
 
 **Catatan:** CMS saat ini menggunakan Local Storage sehingga perubahan konten tetap tersedia setelah halaman dimuat ulang pada browser dan perangkat yang sama. Data belum tersinkronisasi dengan pengguna atau perangkat lain karena backend belum tersedia.
 
-### 5. Login dan Akses Admin
+### 6. Login dan Akses Admin
 
 - [x] Halaman login admin
 - [x] Portal utama dapat diakses tanpa login
-- [x] Pembatasan akses halaman internal melalui mekanisme Protected Route frontend
-- [x] Akses CMS dan evaluasi melalui halaman internal
+- [x] Pembatasan akses halaman internal menggunakan Protected Route frontend
+- [x] Akses Portal Evidence dan CMS melalui halaman internal
 - [x] Logout admin
-- [x] Setelah logout, pengguna diarahkan kembali ke halaman utama PEMDI
+- [x] Pengalihan pengguna setelah logout
 - [x] Status autentikasi sementara menggunakan Local Storage browser
+- [x] Pengalihan menuju halaman yang sebelumnya diminta setelah login
 
 **Catatan:** Mekanisme login saat ini masih berupa implementasi frontend dan belum menggunakan autentikasi backend. Belum dapat dianggap sebagai sistem keamanan untuk penggunaan produksi.
 
@@ -119,6 +136,8 @@ Portal-SPBE-/
 ├── src/
 │   ├── assets/
 │   ├── components/
+│   │   ├── AppSwitcher.jsx
+│   │   └── ...
 │   ├── context/
 │   │   └── PortalContentContext.jsx
 │   ├── data/
@@ -132,6 +151,8 @@ Portal-SPBE-/
 │   │   │   ├── CMSInformasi.jsx
 │   │   │   └── CMSHero.jsx
 │   │   ├── Home.jsx
+│   │   ├── Login.jsx
+│   │   ├── EvidenceDashboard.jsx
 │   │   ├── Evaluasi.jsx
 │   │   ├── DataEvidence.jsx
 │   │   ├── Regulasi.jsx
@@ -205,9 +226,9 @@ npm run preview
 
 **Status: Frontend Development**
 
-Pengembangan Portal PEMDI Kota Dumai saat ini telah mencakup portal utama, halaman evaluasi, pengelolaan evidence, CMS, serta alur akses admin di sisi frontend.
+Pengembangan Portal PEMDI Kota Dumai saat ini telah mencakup portal utama, dashboard Portal Evidence, halaman pengelolaan Data Evidence, halaman Evaluasi, CMS, serta mekanisme akses admin di sisi frontend.
 
-Tahap selanjutnya akan difokuskan pada pengembangan backend secara terpisah, mulai dari perancangan arsitektur API, database, autentikasi, hingga integrasi penyimpanan data secara permanen.
+Tahap pengembangan berikutnya difokuskan pada perancangan dan implementasi backend secara terpisah, mulai dari arsitektur API, database, autentikasi dan otorisasi, hingga integrasi penyimpanan data secara permanen.
 
 ## Repository
 
