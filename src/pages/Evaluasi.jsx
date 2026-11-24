@@ -742,9 +742,9 @@ export default function Evaluasi({
                         {/* INDICATOR ROWS */}
                         {isExpanded &&
                           rows.map((item) => {
-                            const uploadedCount = (
-                              evidenceData?.[item.id] || []
-                            ).length;
+                            const uploadedCount = countUploadedEvidence(
+                              evidenceData?.[item.id]
+                            );
 
                             return (
                               <tr
@@ -911,4 +911,4 @@ export default function Evaluasi({
       )}
     </div>
   );
-} 
+}

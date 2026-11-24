@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   LockKeyhole,
   Mail,
@@ -14,6 +14,7 @@ export default function Login({ onLogin }) {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -27,7 +28,12 @@ export default function Login({ onLogin }) {
       password === validPassword
     ) {
       onLogin();
-      navigate("/preview/evaluasi", { replace: true });
+
+      // Kembali ke halaman yang sebelumnya ingin diakses.
+      // Jika tidak ada tujuan sebelumnya, buka Dashboard Evidence.
+      const destination = location.state?.from?.pathname || "/evidence";
+
+      navigate(destination, { replace: true });
     } else {
       setError("Email atau password yang kamu masukkan salah.");
     }

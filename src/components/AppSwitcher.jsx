@@ -21,7 +21,7 @@ const applications = [
   {
     name: "Portal Evidence",
     description: "Sistem Evaluasi PEMDI",
-    path: "/evaluasi",
+    path: "/evidence",
     icon: FolderOpen,
     color: "bg-emerald-100 text-emerald-700",
   },
@@ -71,11 +71,11 @@ export default function AppSwitcher({ onLogout }) {
           />
 
           <div className="absolute right-0 top-14 z-50 w-[min(340px,calc(100vw-32px))] rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
-
             <div className="mb-5">
               <h3 className="text-base font-bold text-slate-900">
                 Aplikasi Pemerintah Digital
               </h3>
+
               <p className="mt-1 text-xs text-slate-500">
                 Pilih portal yang ingin kamu akses.
               </p>

@@ -21,7 +21,10 @@ import Login from "./pages/Login";
 import Evaluasi from "./pages/Evaluasi";
 import DataEvidence from "./pages/DataEvidence";
 import CMS from "./pages/CMS";
+import EvidenceDashboard from "./pages/EvidenceDashboard";
+
 import { PortalContentProvider } from "./context/PortalContentContext";
+
 import CMSRegulasi from "./pages/cms/CMSRegulasi";
 import CMSGaleri from "./pages/cms/CMSGaleri";
 import CMSInformasi from "./pages/cms/CMSInformasi";
@@ -45,7 +48,10 @@ function ProtectedRoute({ isAuthenticated, children }) {
 }
 
 function AppContent() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  // Membaca status login dari localStorage
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => localStorage.getItem("pemdi_authenticated") === "true"
+  );
 
   const [evidenceData, setEvidenceData] = useState({});
   const [indicatorsData, setIndicatorsData] = useState(initialIndicators);
@@ -65,7 +71,10 @@ function AppContent() {
 
   return (
     <Routes>
+      {/* ============================= */}
       {/* PORTAL PEMDI - PUBLIK */}
+      {/* ============================= */}
+
       <Route
         path="/"
         element={
@@ -129,7 +138,10 @@ function AppContent() {
         }
       />
 
+      {/* ============================= */}
       {/* LOGIN */}
+      {/* ============================= */}
+
       <Route
         path="/login"
         element={
@@ -141,7 +153,21 @@ function AppContent() {
         }
       />
 
+      {/* ============================= */}
       {/* PORTAL EVIDENCE - PRIVATE */}
+      {/* ============================= */}
+
+      {/* Dashboard Portal Evidence */}
+      <Route
+        path="/evidence"
+        element={
+          <ProtectedRoute isAuthenticated={isAuthenticated}>
+            <EvidenceDashboard evidenceData={evidenceData} />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Halaman Evaluasi */}
       <Route
         path="/evaluasi"
         element={
@@ -151,12 +177,12 @@ function AppContent() {
               setEvidenceData={setEvidenceData}
               indicatorsData={indicatorsData}
               setIndicatorsData={setIndicatorsData}
-              onLogout={handleLogout}
             />
           </ProtectedRoute>
         }
       />
 
+      {/* Halaman Data Evidence */}
       <Route
         path="/evaluasi/data-evidence"
         element={
@@ -168,8 +194,11 @@ function AppContent() {
           </ProtectedRoute>
         }
       />
-      
+
+      {/* ============================= */}
       {/* CMS - ADMIN PANEL */}
+      {/* ============================= */}
+
       <Route
         path="/cms"
         element={
@@ -215,18 +244,26 @@ function AppContent() {
         }
       />
 
+      {/* ============================= */}
       {/* REDIRECT ROUTE LAMA */}
+      {/* ============================= */}
+
       <Route
         path="/preview/evaluasi"
-        element={<Navigate to="/evaluasi" replace />}
+        element={<Navigate to="/evidence" replace />}
       />
 
       <Route
         path="/preview/data-evidence"
-        element={<Navigate to="/evaluasi/data-evidence" replace />}
+        element={
+          <Navigate to="/evaluasi/data-evidence" replace />
+        }
       />
 
+      {/* ============================= */}
       {/* HALAMAN TIDAK DITEMUKAN */}
+      {/* ============================= */}
+
       <Route
         path="*"
         element={<Navigate to="/" replace />}
@@ -243,4 +280,4 @@ export default function App() {
       </PortalContentProvider>
     </BrowserRouter>
   );
-} 
+}
