@@ -447,67 +447,6 @@ export default function EvidenceManager({
             </p>
           </section>
 
-          {/* Legal Basis */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <div className="mb-3 flex items-center gap-2">
-              <ShieldCheck size={18} className="text-blue-600" />
-              <h3 className="font-semibold text-slate-800">
-                Dasar Hukum
-              </h3>
-            </div>
-
-            {moduleData?.legalBasis?.length ? (
-              <ul className="space-y-2">
-                {moduleData.legalBasis.map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex gap-2 text-sm leading-6 text-slate-600"
-                  >
-                    <span className="font-semibold text-blue-600">
-                      {index + 1}.
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-slate-400">
-                Informasi dasar hukum masih dalam proses verifikasi modul.
-              </p>
-            )}
-          </section>
-
-          {/* Measurement Objects */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <div className="mb-3 flex items-center gap-2">
-              <Layers3 size={18} className="text-blue-600" />
-              <h3 className="font-semibold text-slate-800">
-                Objek yang Diukur
-              </h3>
-            </div>
-
-            {moduleData?.measurementObjects?.length ? (
-              <ul className="space-y-2">
-                {moduleData.measurementObjects.map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex gap-2 text-sm leading-6 text-slate-600"
-                  >
-                    <CheckCircle2
-                      size={16}
-                      className="mt-1 shrink-0 text-emerald-500"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-slate-400">
-                Objek pengukuran masih dalam proses verifikasi modul.
-              </p>
-            )}
-          </section>
-
           {/* External Indicator */}
           {indicator.type === "External" && (
             <section className="rounded-xl border border-blue-200 bg-blue-50 p-5">

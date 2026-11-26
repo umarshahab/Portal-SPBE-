@@ -31,7 +31,7 @@ export default function Login({ onLogin }) {
 
       // Kembali ke halaman yang sebelumnya ingin diakses.
       // Jika tidak ada tujuan sebelumnya, buka Dashboard Evidence.
-      const destination = location.state?.from?.pathname || "/evidence";
+      const destination = location.state?.from?.pathname || "/";
 
       navigate(destination, { replace: true });
     } else {

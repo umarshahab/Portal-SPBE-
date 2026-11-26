@@ -48,32 +48,33 @@ function ProtectedRoute({ isAuthenticated, children }) {
 }
 
 function AppContent() {
-  // Membaca status login dari localStorage
   const [isAuthenticated, setIsAuthenticated] = useState(
-    () => localStorage.getItem("pemdi_authenticated") === "true"
+    () => sessionStorage.getItem("pemdi_authenticated") === "true"
   );
 
   const [evidenceData, setEvidenceData] = useState({});
   const [indicatorsData, setIndicatorsData] = useState(initialIndicators);
 
   function handleLogin() {
-    localStorage.setItem("pemdi_authenticated", "true");
+    localStorage.removeItem("pemdi_authenticated");
     localStorage.removeItem("spbe_authenticated");
+
+    sessionStorage.setItem("pemdi_authenticated", "true");
     setIsAuthenticated(true);
   }
 
   function handleLogout() {
+    sessionStorage.removeItem("pemdi_authenticated");
     localStorage.removeItem("pemdi_authenticated");
     localStorage.removeItem("spbe_authenticated");
+
     setIsAuthenticated(false);
-    window.location.href = "/";
+    window.location.replace("/login");
   }
 
   return (
     <Routes>
-      {/* ============================= */}
       {/* PORTAL PEMDI - PUBLIK */}
-      {/* ============================= */}
 
       <Route
         path="/"
@@ -138,9 +139,7 @@ function AppContent() {
         }
       />
 
-      {/* ============================= */}
       {/* LOGIN */}
-      {/* ============================= */}
 
       <Route
         path="/login"
@@ -153,11 +152,8 @@ function AppContent() {
         }
       />
 
-      {/* ============================= */}
       {/* PORTAL EVIDENCE - PRIVATE */}
-      {/* ============================= */}
 
-      {/* Dashboard Portal Evidence */}
       <Route
         path="/evidence"
         element={
@@ -167,7 +163,6 @@ function AppContent() {
         }
       />
 
-      {/* Halaman Evaluasi */}
       <Route
         path="/evaluasi"
         element={
@@ -182,7 +177,6 @@ function AppContent() {
         }
       />
 
-      {/* Halaman Data Evidence */}
       <Route
         path="/evaluasi/data-evidence"
         element={
@@ -195,9 +189,7 @@ function AppContent() {
         }
       />
 
-      {/* ============================= */}
-      {/* CMS - ADMIN PANEL */}
-      {/* ============================= */}
+      {/* CMS - PRIVATE */}
 
       <Route
         path="/cms"
@@ -244,9 +236,7 @@ function AppContent() {
         }
       />
 
-      {/* ============================= */}
       {/* REDIRECT ROUTE LAMA */}
-      {/* ============================= */}
 
       <Route
         path="/preview/evaluasi"
@@ -260,9 +250,7 @@ function AppContent() {
         }
       />
 
-      {/* ============================= */}
       {/* HALAMAN TIDAK DITEMUKAN */}
-      {/* ============================= */}
 
       <Route
         path="*"
